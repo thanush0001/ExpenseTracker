@@ -14,7 +14,7 @@ document.getElementById('expenseForm').addEventListener('submit', async (e) => {
     try {
 
         const response = await fetch(
-            'http://localhost:5000/addExpense',
+            '/addExpense',
             {
                 method: 'POST',
                 headers: {
@@ -43,9 +43,7 @@ async function loadAllExpenses() {
 
     try {
 
-        const response = await fetch(
-            'http://localhost:5000/expenses'
-        );
+        const response = await fetch('/expenses');
 
         const expenses = await response.json();
 
@@ -124,52 +122,56 @@ async function loadAllExpenses() {
                 expenseChart.destroy();
             }
 
-            expenseChart = new Chart(chartCanvas, {
+            if(labels.length > 0){
 
-                type: 'pie',
+                expenseChart = new Chart(chartCanvas, {
 
-                data: {
+                    type: 'pie',
 
-                    labels: labels,
+                    data: {
 
-                    datasets: [{
+                        labels: labels,
 
-                        data: values,
+                        datasets: [{
 
-                        backgroundColor: [
-                            '#3B82F6',
-                            '#8B5CF6',
-                            '#06B6D4',
-                            '#10B981',
-                            '#F59E0B',
-                            '#EF4444',
-                            '#EC4899',
-                            '#14B8A6'
-                        ]
+                            data: values,
 
-                    }]
+                            backgroundColor: [
+                                '#3B82F6',
+                                '#8B5CF6',
+                                '#06B6D4',
+                                '#10B981',
+                                '#F59E0B',
+                                '#EF4444',
+                                '#EC4899',
+                                '#14B8A6'
+                            ]
 
-                },
+                        }]
 
-                options: {
+                    },
 
-                    responsive: true,
+                    options: {
 
-                    plugins: {
+                        responsive: true,
 
-                        legend: {
+                        plugins: {
 
-                            labels: {
-                                color: 'white'
+                            legend: {
+
+                                labels: {
+                                    color: 'white'
+                                }
+
                             }
 
                         }
 
                     }
 
-                }
+                });
 
-            });
+            }
 
         }
 
@@ -242,7 +244,7 @@ async function clearExpenses() {
     try {
 
         const response = await fetch(
-            'http://localhost:5000/clearExpenses',
+            '/clearExpenses',
             {
                 method: 'DELETE'
             }
