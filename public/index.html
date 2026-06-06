@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>💰 Expense Tracker</h1>
+
+        <form id="expenseForm">
+
+            <input
+                type="date"
+                id="date"
+                required>
+
+            <input
+                type="text"
+                id="expenseName"
+                placeholder="Expense Name"
+                required>
+
+            <input
+                type="text"
+                id="category"
+                placeholder="Category"
+                required>
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Amount"
+                required>
+
+            <button type="submit">
+                ➕ Add Expense
+            </button>
+
+        </form>
+
+        <hr>
+
+        <!-- Dashboard -->
+
+        <div class="dashboard">
+
+            <div class="stat-card">
+
+                <h4>Total Expenses</h4>
+
+                <p id="totalExpense">₹0</p>
+
+            </div>
+
+            <div class="stat-card">
+
+                <h4>Transactions</h4>
+
+                <p id="transactionCount">0</p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Recent Transactions -->
+
+        <h2>🕒 Recent Transactions</h2>
+
+        <div id="recentTransactions"></div>
+
+        <hr>
+
+        <!-- Pie Chart -->
+
+        <h2>📈 Expense Category Analysis</h2>
+
+        <canvas
+            id="expenseChart"
+            style="
+                max-height:350px;
+                margin-bottom:20px;
+            ">
+        </canvas>
+
+        <hr>
+
+        <!-- Expense Report -->
+
+        <h2>📊 Expense Report</h2>
+
+        <button
+            type="button"
+            onclick="loadAllExpenses()">
+
+            📋 Show Expense Report
+
+        </button>
+
+        <button
+            type="button"
+            onclick="clearExpenses()">
+
+            🗑 Clear All Expenses
+
+        </button>
+
+        <div id="monthlyReport"></div>
+
+    </div>
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Your Script -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
