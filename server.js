@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 console.log("MY SERVER FILE LOADED");
 
 const express = require('express');
@@ -12,8 +14,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-mongoose.connect('mongodb://127.0.0.1:27017/expenseDB')
-.then(() => console.log('MongoDB Connected'))
+mongoose.connect(process.env.MONGODB_URI)
+.then(() => console.log('MongoDB Atlas Connected'))
 .catch(err => console.log(err));
 
 app.get('/', (req, res) => {
@@ -42,6 +44,7 @@ app.post('/addExpense', async (req, res) => {
     }
 
 });
+
 app.get('/expenses', async (req, res) => {
 
     try {
@@ -94,6 +97,8 @@ app.get('/hello', (req, res) => {
     res.send('HELLO WORKING');
 });
 
-app.listen(5000, () => {
-    console.log('Server running on port 5000');
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
 });
